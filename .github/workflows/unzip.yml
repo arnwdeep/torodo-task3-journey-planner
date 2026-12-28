@@ -9,4 +9,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip site
         run: |
-          if [ -f web-done.zip ]; then unzip -o web-done.zip; rm web-done.zip; git config user.name github-actions; git config user.email actions@github.com; git add -A; git commit -m 'Unzip web site' || true; git push; fi
+          if [ -f web-done.zip ]; then unzip -o web-done.zip -x '.github/*'; rm web-done.zip; git config user.name github-actions; git config user.email actions@github.com; git add -A; git commit -m 'Unzip web site' || true; git push; fi
